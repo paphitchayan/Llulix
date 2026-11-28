@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บ้านลิงค์ — ระบบจัดการทรัพย์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F4F6;--card:#fff;--ink:#141A21;--sub:#4F5966;--line:#E2E5EA;--acc:#2350C8;--acc2:#E8EEFC;--ok:#17703F;--okb:#E2F3E9;--wait:#8A5A00;--waitb:#FFF1D1;--off:#59616C;--offb:#ECEEF1;--bad:#B4232F;--badb:#FCE7E9;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 'IBM Plex Sans Thai',system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.3}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{background:var(--ink);color:#fff}
+.top .in{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
+.brand svg{width:30px;height:30px}
+.brand small{display:block;font-size:12px;font-weight:400;color:#AEB6C2;line-height:1.2}
+.demo{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:#D6DBE3;flex-wrap:wrap}
+.demo button{background:transparent;border:1px solid #4A5361;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;min-height:36px}
+nav.tabs{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.tabs .in{max-width:1240px;margin:0 auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:2.5px solid transparent;padding:14px 14px 12px;cursor:pointer;color:var(--sub);font-weight:500;white-space:nowrap;min-height:48px}
+nav.tabs button[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
+nav.tabs .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--offb);font-size:12px;text-align:center;color:var(--sub)}
+main{max-width:1240px;margin:0 auto;padding:22px 20px 60px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.bar h2{font-size:22px;margin-right:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:9px;border:1px solid var(--line);background:var(--card);padding:8px 14px;min-height:40px;cursor:pointer;font-weight:500}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sm{min-height:34px;padding:4px 10px;font-size:13px}
+input,select,textarea{border:1px solid #CDD2DA;border-radius:9px;background:#fff;padding:8px 11px;min-height:40px;font-size:16px}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--acc2)}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.kpi{padding:16px 18px}
+.kpi b{display:block;font-size:32px;font-weight:600;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--sub);font-size:14px}
+.kpi em{font-style:normal;font-size:13px;color:var(--sub)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.panel{padding:18px}
+.panel h3{font-size:16px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px}
+.panel h3 a{font-size:13px;font-weight:500;color:var(--acc);cursor:pointer;text-decoration:none}
+.hbar{display:grid;grid-template-columns:90px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.hbar i{display:block;height:10px;border-radius:5px;background:var(--acc)}
+.hbar .t{background:var(--offb);border-radius:5px}
+.hbar b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.row .tm{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.row .s{font-size:13px;color:var(--sub)}
+.listings{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.lc{overflow:hidden;display:flex;flex-direction:column}
+.th{height:120px;display:flex;align-items:flex-end;justify-content:space-between;padding:12px;color:#fff;position:relative}
+.th svg{position:absolute;right:14px;top:14px;width:46px;height:46px;opacity:.9}
+.th .id{font-size:12px;background:rgba(0,0,0,.28);padding:2px 8px;border-radius:99px}
+.lc .bd{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.lc h3{font-size:15.5px}
+.price{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meta{font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 12px}
+.lc .ft{display:flex;gap:8px;padding:0 14px 14px;flex-wrap:wrap}
+.pill{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.p-ว่าง,.p-ปิดการขาย,.p-ดูแล้ว{background:var(--okb);color:var(--ok)}
+.p-จอง,.p-ต่อรอง,.p-นัดแล้ว{background:var(--waitb);color:var(--wait)}
+.p-ปิดแล้ว,.p-ยกเลิก{background:var(--offb);color:var(--off)}
+.p-ใหม่{background:var(--badb);color:var(--bad)}
+.p-ติดต่อแล้ว,.p-นัดชม{background:var(--acc2);color:var(--acc)}
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(212px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.col{background:#E9ECF0;border-radius:13px;padding:10px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.col h3{font-size:14px;padding:4px 4px 2px;display:flex;justify-content:space-between}
+.lead{padding:12px;display:grid;gap:4px}
+.lead b{font-weight:600}
+.lead .s{font-size:13px;color:var(--sub)}
+.lead select{min-height:34px;font-size:14px;padding:4px 8px;margin-top:4px}
+.day{margin:18px 0 8px;font-weight:600;color:var(--sub);font-size:14px}
+.empty{padding:40px 16px;text-align:center;color:var(--sub)}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(20,26,33,.45)}
+dialog form{padding:22px;display:grid;gap:12px}
+dialog .fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+dialog label{display:grid;gap:4px;font-size:13.5px;font-weight:500;color:var(--sub)}
+dialog label.w{grid-column:1/-1}
+dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+textarea{resize:vertical;min-height:80px;width:100%}
+#post{min-height:210px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;font-size:14px}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{max-width:1240px;margin:0 auto;padding:0 20px 30px;font-size:13px;color:var(--sub)}
+footer a{color:var(--sub)}
+.load{padding:80px 20px;text-align:center;color:var(--sub)}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters input{grid-column:1/-1}}
+@media(max-width:520px){main{padding:16px 12px 50px}.kpi b{font-size:26px}dialog .fg{grid-template-columns:minmax(0,1fr)}.demo span{display:none}.row{grid-template-columns:52px minmax(0,1fr)}.row>:last-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2350C8"/><path d="M8 16.5 16 9l8 7.5V24h-5.5v-5h-5v5H8z" fill="#fff"/></svg><div>บ้านลิงค์<small>ระบบจัดการทรัพย์สำหรับทีมเอเจนต์</small></div></div>
+<div class="demo" id="demo"></div>
+</div></header>
+<nav class="tabs" aria-label="เมนูหลัก"><div class="in" id="tabs"></div></nav>
+<main id="app"><div class="load">กำลังโหลดข้อมูลจาก Google Sheet…</div></main>
+<footer>เดโมระบบหลังบ้าน · Google Sheet + Apps Script · ชื่อธุรกิจและข้อมูลทั้งหมดเป็นตัวอย่าง · สร้างโดย <a href="https://paphitchayan.github.io/Llulix/" target="_blank" rel="noopener">Llulix Labs</a></footer>
+<dialog id="dlg"><form id="dform" method="dialog"></form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!--MOCK-->
+<script>
+{
+const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+const LS = 'baanlink-demo-v1';
+const TYPES = ['คอนโด', 'บ้านเดี่ยว', 'ทาวน์โฮม', 'ที่ดิน'];
+const LSTAT = ['ว่าง', 'จอง', 'ปิดแล้ว'];
+const CSTAT = ['ใหม่', 'ติดต่อแล้ว', 'นัดชม', 'ต่อรอง', 'ปิดการขาย'];
+const VSTAT = ['นัดแล้ว', 'ดูแล้ว', 'ยกเลิก'];
+const WANTS = ['ซื้อคอนโด', 'เช่าคอนโด', 'ซื้อบ้านเดี่ยว', 'เช่าบ้านเดี่ยว', 'ซื้อทาวน์โฮม', 'เช่าทาวน์โฮม', 'ซื้อที่ดิน'];
+const SOURCES = ['Facebook', 'LINE', 'เว็บไซต์', 'โทรเข้ามา', 'ลูกค้าแนะนำ'];
+const TCOL = { 'คอนโด': '#2E5AAC', 'บ้านเดี่ยว': '#2F7A55', 'ทาวน์โฮม': '#8A5A2B', 'ที่ดิน': '#6B6F2A' };
+const ICON = {
+  'คอนโด': '<path d="M14 6h20v36H14zM19 12h4M25 12h4M19 18h4M25 18h4M19 24h4M25 24h4M19 30h4M25 30h4M21 42v-6h6v6"/>',
+  'บ้านเดี่ยว': '<path d="M6 22 24 8l18 14M10 19v23h28V19M20 42V30h8v12"/>',
+  'ทาวน์โฮม': '<path d="M4 20 14 12l10 8 10-8 10 8M7 18v24h34V18M24 20v22M12 42v-8h5v8M31 42v-8h5v8"/>',
+  'ที่ดิน': '<path d="M4 38 18 22l8 9 6-6 12 13zM34 14a4 4 0 1 0 0 .1"/>'
+};
+const S = { data: null, view: 'dash', f: { q: '', type: '', deal: '', status: '' }, agent: '', vmode: 'up' };
+const $ = id => document.getElementById(id);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = n => Number(n || 0).toLocaleString('th-TH');
+const price = l => l.deal === 'เช่า' ? '฿' + num(l.price) + '/เดือน' : l.price >= 1e6 ? '฿' + (l.price / 1e6).toFixed(2).replace(/\.?0+$/, '') + ' ล้าน' : '฿' + num(l.price);
+const money = n => n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + ' ล้าน' : num(n);
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const TODAY = iso(new Date());
+const addDays = (s, n) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); return iso(d); };
+const dayLabel = s => s === TODAY ? 'วันนี้' : s === addDays(TODAY, 1) ? 'พรุ่งนี้' : s === addDays(TODAY, -1) ? 'เมื่อวาน' : new Date(s + 'T00:00:00').toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' });
+const pill = s => `<span class="pill p-${esc(s)}">${esc(s)}</span>`;
+const opts = (arr, v) => arr.map(o => { const [val, lab] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(val)}"${String(val) === String(v) ? ' selected' : ''}>${esc(lab)}</option>`; }).join('');
+const byId = (k, id) => S.data[k].find(x => x.id === id);
+
+/* ---------- ข้อมูล: Apps Script หรือเดโมในเบราว์เซอร์ ---------- */
+const run = (fn, ...a) => new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));
+const API = IS_GAS ? { load: () => run('getAll'), save: (k, o) => run('saveRow', k, o) } : {
+  load: async () => { try { const s = JSON.parse(localStorage.getItem(LS)); if (s && s.listings) return s; } catch (e) {} return buildMockData(new Date()); },
+  save: async (k, o) => {
+    const t = S.data[k], p = { listings: 'P', leads: 'C', viewings: 'V' }[k];
+    if (!o.id) { o.id = p + String(t.reduce((m, x) => Math.max(m, parseInt(x.id.slice(1), 10) || 0), 0) + 1).padStart(3, '0'); if (k !== 'viewings') o.added = TODAY; }
+    return o;
+  }
+};
+const persist = () => { if (!IS_GAS) try { localStorage.setItem(LS, JSON.stringify(S.data)); } catch (e) {} };
+
+async function save(k, o) {
+  try {
+    const saved = await API.save(k, o);
+    const t = S.data[k], i = t.findIndex(x => x.id === saved.id);
+    if (i === -1) t.push(saved); else t[i] = saved;
+    persist(); render(); toast('บันทึกแล้ว');
+  } catch (e) { toast('บันทึกไม่สำเร็จ: ' + (e && e.message || e)); }
+}
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
+
+/* ---------- หน้าจอ ---------- */
+const VIEWS = { dash: 'ภาพรวม', listings: 'ทรัพย์', leads: 'ลูกค้า', viewings: 'นัดชม' };
+function render() {
+  const d = S.data;
+  const counts = { listings: d.listings.filter(l => l.status === 'ว่าง').length, leads: d.leads.filter(l => l.status === 'ใหม่').length, viewings: d.viewings.filter(v => v.date >= TODAY && v.status === 'นัดแล้ว').length };
+  $('tabs').innerHTML = Object.entries(VIEWS).map(([k, v]) => `<button data-go="${k}"${S.view === k ? ' aria-current="page"' : ''}>${v}${counts[k] != null ? `<span class="n">${counts[k]}</span>` : ''}</button>`).join('');
+  $('app').innerHTML = ({ dash: viewDash, listings: viewListings, leads: viewLeads, viewings: viewViewings })[S.view]();
+}
+
+function viewDash() {
+  const d = S.data, wk = addDays(TODAY, -7);
+  const todayV = d.viewings.filter(v => v.date === TODAY && v.status === 'นัดแล้ว');
+  const soon = d.viewings.filter(v => v.date >= TODAY && v.date <= addDays(TODAY, 1) && v.status === 'นัดแล้ว').sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const fresh = d.leads.filter(l => l.status === 'ใหม่').sort((a, b) => b.added.localeCompare(a.added));
+  const areas = {}; d.listings.filter(l => l.status === 'ว่าง').forEach(l => areas[l.area] = (areas[l.area] || 0) + 1);
+  const amax = Math.max(1, ...Object.values(areas));
+  const stage = CSTAT.map(s => [s, d.leads.filter(l => l.status === s).length]);
+  const smax = Math.max(1, ...stage.map(x => x[1]));
+  return `<div class="bar"><h2>ภาพรวมวันนี้</h2><span class="s" style="color:var(--sub)">${new Date().toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span></div>
+<div class="kpis">
+<div class="card kpi"><span>ทรัพย์ที่ว่างพร้อมขาย/เช่า</span><b>${d.listings.filter(l => l.status === 'ว่าง').length}</b><em>จากทั้งหมด ${d.listings.length} รายการ</em></div>
+<div class="card kpi"><span>ลูกค้าใหม่ 7 วันล่าสุด</span><b>${d.leads.filter(l => l.added >= wk).length}</b><em>ยังไม่ได้ติดต่อ ${fresh.length} คน</em></div>
+<div class="card kpi"><span>นัดชมวันนี้</span><b>${todayV.length}</b><em>นัดล่วงหน้าทั้งหมด ${d.viewings.filter(v => v.date >= TODAY && v.status === 'นัดแล้ว').length} นัด</em></div>
+<div class="card kpi"><span>ดีลที่ปิดแล้ว</span><b>${d.leads.filter(l => l.status === 'ปิดการขาย').length}</b><em>กำลังต่อรอง ${d.leads.filter(l => l.status === 'ต่อรอง').length} ราย</em></div>
+</div>
+<div class="grid2">
+<section class="card panel"><h3>นัดชมวันนี้และพรุ่งนี้ <a data-go="viewings">ดูทั้งหมด</a></h3>
+<div class="list">${soon.length ? soon.map(vRow).join('') : '<div class="empty">ไม่มีนัดชมในสองวันนี้</div>'}</div></section>
+<section class="card panel"><h3>ลูกค้าแต่ละขั้น <a data-go="leads">ไปที่ลูกค้า</a></h3>
+${stage.map(([s, n]) => `<div class="hbar"><span>${s}</span><div class="t"><i style="width:${n / smax * 100}%"></i></div><b>${n}</b></div>`).join('')}
+<h3 style="margin-top:20px">ลูกค้าใหม่ที่รอติดต่อ</h3>
+<div class="list">${fresh.length ? fresh.map(l => `<div class="row"><span class="pill p-ใหม่">${esc(dayLabel(l.added))}</span><div><b>${esc(l.name)}</b><div class="s">${esc(l.want)} · ${esc(l.area)} · งบ ${money(l.budget)}</div></div><span class="s">${esc(l.source)}</span></div>`).join('') : '<div class="empty">ติดต่อลูกค้าใหม่ครบแล้ว</div>'}</div>
+<h3 style="margin-top:20px">ทรัพย์ที่ว่างแยกตามทำเล</h3>
+${Object.entries(areas).sort((a, b) => b[1] - a[1]).map(([a, n]) => `<div class="hbar"><span>${esc(a)}</span><div class="t"><i style="width:${n / amax * 100}%"></i></div><b>${n}</b></div>`).join('')}
+</section></div>`;
+}
+
+function vRow(v) {
+  const c = byId('leads', v.leadId) || {}, l = byId('listings', v.listingId) || {};
+  return `<div class="row"><div><div class="tm">${esc(v.time)}</div><div class="s">${esc(dayLabel(v.date))}</div></div>
+<div><b>${esc(c.name || v.leadId)}</b><div class="s">${esc(l.title || v.listingId)}</div><div class="s">เอเจนต์ ${esc(v.agent)}${v.note ? ' · ' + esc(v.note) : ''}</div></div>
+<select aria-label="สถานะนัด" data-vstat="${esc(v.id)}">${opts(VSTAT, v.status)}</select></div>`;
+}
+
+function viewListings() {
+  const f = S.f, q = f.q.trim().toLowerCase();
+  const rows = S.data.listings.filter(l => (!f.type || l.type === f.type) && (!f.deal || l.deal === f.deal) && (!f.status || l.status === f.status) &&
+    (!q || [l.title, l.area, l.id, l.owner, l.agent].join(' ').toLowerCase().includes(q))).sort((a, b) => b.added.localeCompare(a.added));
+  return `<div class="bar"><h2>ทรัพย์ทั้งหมด</h2><button class="btn pri" data-act="newListing">+ เพิ่มทรัพย์</button></div>
+<div class="filters">
+<input type="search" id="fq" placeholder="ค้นหาชื่อทรัพย์ ทำเล รหัส เจ้าของ" value="${esc(f.q)}" aria-label="ค้นหา">
+<select id="ftype" aria-label="ประเภท"><option value="">ทุกประเภท</option>${opts(TYPES, f.type)}</select>
+<select id="fdeal" aria-label="ขายหรือเช่า"><option value="">ขายและเช่า</option>${opts(['ขาย', 'เช่า'], f.deal)}</select>
+<select id="fstatus" aria-label="สถานะ"><option value="">ทุกสถานะ</option>${opts(LSTAT, f.status)}</select>
+</div>
+<p style="color:var(--sub);margin:-4px 0 12px;font-size:14px">พบ ${rows.length} รายการ</p>
+${rows.length ? `<div class="listings">${rows.map(lCard).join('')}</div>` : '<div class="card empty">ไม่พบทรัพย์ที่ตรงกับตัวกรอง</div>'}`;
+}
+
+function lCard(l) {
+  const spec = l.type === 'ที่ดิน' ? [`${num(Math.round(l.size / 4))} ตร.ว.`] : [l.bed ? l.bed + ' ห้องนอน' : 'สตูดิโอ', l.bath + ' ห้องน้ำ', l.size + ' ตร.ม.'];
+  return `<article class="card lc"><div class="th" style="background:linear-gradient(135deg,${TCOL[l.type] || '#555'},${TCOL[l.type] || '#555'}cc)">
+<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICON[l.type] || ''}</svg>
+<span class="id">${esc(l.id)} · ${esc(l.type)}</span><span class="pill" style="background:#fff;color:var(--ink)">${esc(l.deal)}</span></div>
+<div class="bd"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="price">${price(l)}</span>${pill(l.status)}</div>
+<h3>${esc(l.title)}</h3><div class="meta"><span>${esc(l.area)}</span>${spec.map(s => `<span>${esc(s)}</span>`).join('')}</div>
+<div class="meta"><span>เอเจนต์ ${esc(l.agent)}</span><span>ลงเมื่อ ${esc(dayLabel(l.added))}</span></div></div>
+<div class="ft"><button class="btn sm" data-act="editListing" data-id="${esc(l.id)}">แก้ไข</button><button class="btn sm" data-act="post" data-id="${esc(l.id)}">สร้างโพสต์ Facebook</button></div></article>`;
+}
+
+function viewLeads() {
+  const rows = S.data.leads.filter(l => !S.agent || l.agent === S.agent);
+  return `<div class="bar"><h2>ลูกค้า</h2><select id="fagent" aria-label="เอเจนต์"><option value="">ทุกเอเจนต์</option>${opts(S.data.agents, S.agent)}</select><button class="btn pri" data-act="newLead">+ เพิ่มลูกค้า</button></div>
+<div class="kanban">${CSTAT.map(s => { const c = rows.filter(l => l.status === s); return `<section class="col"><h3><span>${s}</span><span>${c.length}</span></h3>
+${c.map(l => `<div class="card lead"><b>${esc(l.name)}</b><span class="s">${esc(l.want)} · ${esc(l.area)}</span><span class="s">งบ ${money(l.budget)} · ${esc(l.source)} · ${esc(l.agent)}</span>${l.note ? `<span class="s">${esc(l.note)}</span>` : ''}
+<div style="display:flex;gap:6px"><select aria-label="สถานะของ ${esc(l.name)}" data-cstat="${esc(l.id)}" style="flex:1">${opts(CSTAT, l.status)}</select><button class="btn sm" data-act="editLead" data-id="${esc(l.id)}">แก้ไข</button></div></div>`).join('') || '<div class="empty" style="padding:16px">ว่าง</div>'}</section>`; }).join('')}</div>`;
+}
+
+function viewViewings() {
+  const up = S.vmode === 'up';
+  const rows = S.data.viewings.filter(v => up ? v.date >= TODAY : v.date < TODAY).sort((a, b) => up ? (a.date + a.time).localeCompare(b.date + b.time) : (b.date + b.time).localeCompare(a.date + a.time));
+  const days = [...new Set(rows.map(v => v.date))];
+  return `<div class="bar"><h2>นัดชมทรัพย์</h2><select id="fvmode" aria-label="ช่วงเวลา">${opts([['up', 'นัดที่กำลังจะถึง'], ['past', 'นัดที่ผ่านมา']], S.vmode)}</select><button class="btn pri" data-act="newViewing">+ นัดชม</button></div>
+${days.length ? days.map(d => `<div class="day">${esc(dayLabel(d))}</div><div class="list">${rows.filter(v => v.date === d).map(vRow).join('')}</div>`).join('') : '<div class="card empty">ยังไม่มีนัดในช่วงนี้</div>'}`;
+}
+
+/* ---------- ฟอร์ม ---------- */
+const FORMS = {
+  listings: o => [['title', 'ชื่อทรัพย์', 'text', 1], ['type', 'ประเภท', TYPES], ['deal', 'ขาย/เช่า', ['ขาย', 'เช่า']], ['area', 'ทำเล', 'text'], ['price', 'ราคา (บาท)', 'number'], ['bed', 'ห้องนอน', 'number'], ['bath', 'ห้องน้ำ', 'number'], ['size', 'พื้นที่ (ตร.ม.)', 'number'], ['status', 'สถานะ', LSTAT], ['agent', 'เอเจนต์', S.data.agents], ['owner', 'เจ้าของ', 'text'], ['ownerPhone', 'เบอร์เจ้าของ', 'tel'], ['note', 'หมายเหตุ', 'area', 1]],
+  leads: o => [['name', 'ชื่อลูกค้า', 'text'], ['phone', 'เบอร์โทร', 'tel'], ['want', 'มองหา', WANTS], ['area', 'ทำเลที่สนใจ', 'text'], ['budget', 'งบประมาณ (บาท)', 'number'], ['status', 'สถานะ', CSTAT], ['agent', 'เอเจนต์', S.data.agents], ['source', 'มาจาก', SOURCES], ['note', 'หมายเหตุ', 'area', 1]],
+  viewings: o => [['leadId', 'ลูกค้า', S.data.leads.map(l => [l.id, l.name + ' — ' + l.want])], ['listingId', 'ทรัพย์', S.data.listings.filter(l => l.status !== 'ปิดแล้ว' || l.id === o.listingId).map(l => [l.id, l.id + ' ' + l.title])], ['date', 'วันที่', 'date'], ['time', 'เวลา', 'time'], ['agent', 'เอเจนต์', S.data.agents], ['status', 'สถานะ', VSTAT], ['note', 'หมายเหตุ', 'area', 1]]
+};
+const TITLES = { listings: 'ทรัพย์', leads: 'ลูกค้า', viewings: 'นัดชม' };
+function openForm(k, o) {
+  const fields = FORMS[k](o), isNew = !o.id;
+  $('dform').innerHTML = `<h2 style="font-size:19px">${isNew ? 'เพิ่ม' : 'แก้ไข'}${TITLES[k]}${isNew ? '' : ' ' + esc(o.id)}</h2><div class="fg">
+${fields.map(([n, lab, t, wide]) => `<label${wide ? ' class="w"' : ''}>${lab}${Array.isArray(t) ? `<select name="${n}">${opts(t, o[n])}</select>` : t === 'area' ? `<textarea name="${n}" rows="3">${esc(o[n])}</textarea>` : `<input name="${n}" type="${t}" value="${esc(o[n])}"${t === 'number' ? ' min="0" inputmode="numeric"' : ''}${n === 'title' || n === 'name' ? ' required' : ''}>`}</label>`).join('')}
+</div><div class="act"><button class="btn" value="cancel" formnovalidate>ยกเลิก</button><button class="btn pri" value="ok">บันทึก</button></div>`;
+  $('dform').onsubmit = e => {
+    if (e.submitter && e.submitter.value === 'cancel') return;
+    const fd = new FormData($('dform')), out = Object.assign({}, o);
+    fields.forEach(([n, , t]) => out[n] = t === 'number' ? Number(fd.get(n) || 0) : String(fd.get(n) || '').trim());
+    save(k, out);
+  };
+  $('dlg').showModal();
+}
+function openPost(l) {
+  const spec = l.type === 'ที่ดิน' ? `📐 ${num(Math.round(l.size / 4))} ตร.ว.` : `🛏 ${l.bed || 'สตูดิโอ'}${l.bed ? ' ห้องนอน' : ''} · 🛁 ${l.bath} ห้องน้ำ · 📐 ${l.size} ตร.ม.`;
+  const text = [`🏠 ${l.deal}${l.type} | ${l.title}`, `📍 ทำเล: ${l.area}`, `💰 ราคา: ${price(l)}`, spec, l.note ? `✨ ${l.note}` : '', '', `📞 สนใจนัดชม ทักแชตหรือโทรหา ${l.agent} ได้เลย`, `รหัสทรัพย์ ${l.id}`, `#${l.type} #${l.area.replace(/\s/g, '')} #${l.deal}${l.type}`].filter((x, i) => x || i === 5).join('\n');
+  $('dform').innerHTML = `<h2 style="font-size:19px">โพสต์ Facebook สำหรับ ${esc(l.id)}</h2><p style="margin:0;color:var(--sub);font-size:14px">สร้างจากข้อมูลทรัพย์อัตโนมัติ แก้ไขได้ก่อนคัดลอก</p>
+<textarea id="post">${esc(text)}</textarea><div class="act"><button class="btn" value="cancel">ปิด</button><button class="btn pri" type="button" id="copy">คัดลอกข้อความ</button></div>`;
+  $('dform').onsubmit = null;
+  $('copy').onclick = async () => { const ta = $('post'); ta.select(); try { await navigator.clipboard.writeText(ta.value); toast('คัดลอกแล้ว'); } catch (e) { try { document.execCommand('copy'); toast('คัดลอกแล้ว'); } catch (e2) { toast('เลือกข้อความไว้แล้ว กด Ctrl+C เพื่อคัดลอก'); } } };
+  $('dlg').showModal();
+}
+
+/* ---------- เหตุการณ์ ---------- */
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) { S.view = go.dataset.go; render(); window.scrollTo(0, 0); return; }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const id = b.dataset.id, a = b.dataset.act;
+  if (a === 'newListing') openForm('listings', { type: 'คอนโด', deal: 'ขาย', status: 'ว่าง', agent: S.data.agents[0], bed: 1, bath: 1 });
+  if (a === 'editListing') openForm('listings', byId('listings', id));
+  if (a === 'post') openPost(byId('listings', id));
+  if (a === 'newLead') openForm('leads', { status: 'ใหม่', want: WANTS[0], agent: S.agent || S.data.agents[0], source: SOURCES[0] });
+  if (a === 'editLead') openForm('leads', byId('leads', id));
+  if (a === 'newViewing') openForm('viewings', { date: TODAY, time: '10:00', status: 'นัดแล้ว', agent: S.data.agents[0] });
+  if (a === 'reset' && confirmReset()) { S.data = buildMockData(new Date()); try { localStorage.removeItem(LS); } catch (err) {} render(); toast('รีเซ็ตข้อมูลตัวอย่างแล้ว'); }
+});
+function confirmReset() { const b = $('resetBtn'); if (b.dataset.sure) return true; b.dataset.sure = 1; b.textContent = 'กดอีกครั้งเพื่อยืนยัน'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'รีเซ็ตข้อมูล'; }, 3000); return false; }
+document.addEventListener('input', e => { if (e.target.id === 'fq') { S.f.q = e.target.value; const p = e.target.selectionStart; render(); const q = $('fq'); q.focus(); q.setSelectionRange(p, p); } });
+document.addEventListener('change', e => {
+  const t = e.target, m = { ftype: 'type', fdeal: 'deal', fstatus: 'status' }[t.id];
+  if (m) { S.f[m] = t.value; render(); return; }
+  if (t.id === 'fagent') { S.agent = t.value; render(); return; }
+  if (t.id === 'fvmode') { S.vmode = t.value; render(); return; }
+  if (t.dataset.cstat) save('leads', Object.assign({}, byId('leads', t.dataset.cstat), { status: t.value }));
+  if (t.dataset.vstat) save('viewings', Object.assign({}, byId('viewings', t.dataset.vstat), { status: t.value }));
+});
+
+/* ---------- เริ่มต้น ---------- */
+if (!IS_GAS && VIEWS[location.hash.slice(1)]) S.view = location.hash.slice(1);
+if (!IS_GAS) $('demo').innerHTML = '<span>เดโม: ข้อมูลตัวอย่าง แก้ไขแล้วเก็บไว้ในเบราว์เซอร์นี้เท่านั้น</span><button type="button" id="resetBtn" data-act="reset">รีเซ็ตข้อมูล</button>';
+API.load().then(d => { S.data = d; render(); }).catch(e => { $('app').innerHTML = '<div class="load">โหลดข้อมูลไม่สำเร็จ: ' + esc(e && e.message || e) + '<br>ลองรัน setupDemo ใน Apps Script ก่อน</div>'; });
+}
+</script>
+</body>
+</html>

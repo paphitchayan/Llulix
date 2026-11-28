@@ -97,6 +97,13 @@ a{color:inherit}
 .shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;border:1px solid #C9DFDB;background:var(--mist)}
 .work h3{margin-top:16px}.work p{margin-top:6px;font-size:16px}
 .note{margin-top:28px;font-size:14px}
+.feat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-bottom:56px}
+.feat-img{display:block}
+.feat-txt{display:flex;flex-direction:column;gap:12px}
+.feat-txt .tag{font-size:14px;color:var(--sub)}
+.feat-txt h3{font-size:clamp(22px,2.4vw,28px)}
+.feat-txt ul{margin:0;padding-left:20px;font-size:16px;display:grid;gap:4px}
+.sub{font-size:20px;margin-bottom:20px}
 /* contact */
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);align-items:start}
 .contact h2{font-size:clamp(30px,3.8vw,44px)}
@@ -116,7 +123,7 @@ footer svg{height:26px;width:auto;display:block}
 @media(max-width:960px){
 .hero .wrap,.split,.contact .wrap{grid-template-columns:minmax(0,1fr)}
 .svc,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-.work,.who{grid-template-columns:minmax(0,1fr)}
+.work,.who,.feat{grid-template-columns:minmax(0,1fr)}
 .work{max-width:560px}
 }
 @media(max-width:600px){
@@ -252,7 +259,18 @@ footer svg{height:26px;width:auto;display:block}
 
 <section id="work" class="band" style="background:#fff">
 <div class="wrap">
-<div class="head"><h2>ตัวอย่างผลงาน Landing page</h2><a href="#contact" style="font-weight:600">ขอดูเดโมเพิ่มเติม →</a></div>
+<div class="head"><h2>ตัวอย่างผลงาน</h2><a href="#contact" style="font-weight:600">ขอดูเดโมเพิ่มเติม →</a></div>
+<article class="feat">
+<a href="demo/property/" class="feat-img"><img class="shot" src="work/property-system.jpg" width="960" height="600" loading="lazy" alt="หน้าภาพรวมของระบบจัดการทรัพย์บ้านลิงค์"></a>
+<div class="feat-txt">
+<span class="tag">ระบบหลังบ้าน · Google Sheet + Apps Script</span>
+<h3>ระบบจัดการทรัพย์สำหรับทีมเอเจนต์อสังหา</h3>
+<p class="muted">รวมรายการทรัพย์ ลูกค้า และนัดชมไว้ในที่เดียว เห็นภาพรวมงานวันนี้ ติดตามลูกค้าแต่ละขั้นแบบบอร์ด และสร้างโพสต์ Facebook จากข้อมูลทรัพย์ได้ในคลิกเดียว ข้อมูลทั้งหมดเก็บใน Google Sheet ที่ทีมใช้อยู่แล้ว</p>
+<ul class="muted"><li>ค้นหาและกรองทรัพย์ตามประเภท ขาย/เช่า และสถานะ</li><li>บอร์ดลูกค้า: ใหม่ → ติดต่อแล้ว → นัดชม → ต่อรอง → ปิดการขาย</li><li>ตารางนัดชมรายวัน แยกตามเอเจนต์</li></ul>
+<div class="cta" style="margin-top:4px"><a class="btn btn-ink" href="demo/property/">ลองใช้เดโม</a></div>
+</div>
+</article>
+<h3 class="sub">Landing page สำหรับธุรกิจ</h3>
 <div class="work">
 <article>
 <img class="shot" src="work/clinic.jpg" width="960" height="600" loading="lazy" alt="หน้าแรกเว็บคลินิกหมอใจดี">
@@ -270,7 +288,7 @@ footer svg{height:26px;width:auto;display:block}
 <p class="muted">รายการทรัพย์คัดสรร ขั้นตอนการเช่าซื้อ และฟอร์มนัดชมแบบส่วนตัว</p>
 </article>
 </div>
-<p class="note muted">ทั้งสามเป็นเทมเพลตตัวอย่าง (ชื่อแบรนด์สมมติ) ทุกเว็บมีฟอร์มที่บันทึกลง Google Sheet และแจ้งเตือนผ่าน LINE OA ได้</p>
+<p class="note muted">ทุกงานเป็นตัวอย่างที่ใช้ชื่อธุรกิจสมมติ Landing page ทุกเว็บมีฟอร์มที่บันทึกลง Google Sheet และแจ้งเตือนผ่าน LINE OA ได้</p>
 </div>
 </section>
 
