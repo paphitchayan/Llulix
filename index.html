@@ -43,8 +43,8 @@ a{color:inherit}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,20px);flex-wrap:wrap}
 .logo svg{display:block;height:34px;width:auto}
 .nav ul{display:flex;gap:6px 26px;list-style:none;margin:0;padding:0;align-items:center;flex-wrap:wrap;font-size:15px}
-.nav ul a{color:var(--mist);text-decoration:none;padding:10px 0}
-.nav ul a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--mint);text-underline-offset:6px}
+.nav ul a:not(.btn){color:var(--mist);text-decoration:none;padding:10px 0}
+.nav ul a:not(.btn):hover{color:#fff;text-decoration:underline;text-decoration-color:var(--mint);text-underline-offset:6px}
 .nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 /* hero */
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
