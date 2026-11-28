@@ -272,7 +272,7 @@ footer svg{height:26px;width:auto;display:block}
 <!-- เพิ่ม LINE / อีเมล ตรงนี้: <div><span>LINE</span><span>@yourid</span></div> -->
 </div>
 </div>
-<form id="f" novalidate>
+<form id="f" novalidate style="position:relative">
 <label>ชื่อ / ชื่อธุรกิจ<input id="f-name" name="name" autocomplete="name" required></label>
 <label>ช่องทางติดต่อกลับ (LINE / อีเมล / เบอร์โทร)<input id="f-contact" name="contact" required></label>
 <label>สนใจบริการ<select id="f-service" name="service">
@@ -283,7 +283,8 @@ footer svg{height:26px;width:auto;display:block}
 <option>ยังไม่แน่ใจ อยากปรึกษาก่อน</option>
 </select></label>
 <label>เล่าโจทย์ของคุณ<textarea id="f-msg" name="message" rows="4"></textarea></label>
-<button class="btn btn-mist" type="submit">ส่งโจทย์ให้เรา</button>
+<input type="text" name="website" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<button class="btn btn-mist" id="f-send" type="submit">ส่งโจทย์ให้เรา</button>
 <p id="f-out" class="msg" role="status" aria-live="polite"></p>
 </form>
 </div>
@@ -299,14 +300,24 @@ footer svg{height:26px;width:auto;display:block}
 
 <script>
 {
-const f=document.getElementById('f'),out=document.getElementById('f-out');
-f.addEventListener('submit',e=>{
+// ใส่ Web app URL จาก Apps Script (ลงท้ายด้วย /exec) ตรงนี้
+const CONFIG={formEndpoint:''};
+const $=id=>document.getElementById(id);
+const f=$('f'),out=$('f-out'),btn=$('f-send');
+const say=t=>{out.textContent=t;out.classList.add('on')};
+f.addEventListener('submit',async e=>{
 e.preventDefault();
-const n=document.getElementById('f-name').value.trim(),c=document.getElementById('f-contact').value.trim();
-out.classList.add('on');
-if(!n||!c){out.textContent='กรุณากรอกชื่อและช่องทางติดต่อกลับก่อนนะครับ';return}
-// TODO: เชื่อมกับ Google Apps Script (doPost) เพื่อบันทึกลง Google Sheet
-out.textContent='หน้านี้ยังเป็นเวอร์ชันตัวอย่าง ข้อความยังไม่ถูกส่ง ติดต่อเราทางเพจ Facebook: LLULIX LABS ได้เลย';
+const data={name:$('f-name').value.trim(),contact:$('f-contact').value.trim(),service:$('f-service').value,message:$('f-msg').value.trim(),website:$('f-hp').value};
+if(!data.name||!data.contact){say('กรุณากรอกชื่อและช่องทางติดต่อกลับก่อนนะครับ');(data.name?$('f-contact'):$('f-name')).focus();return}
+if(!CONFIG.formEndpoint){say('ฟอร์มยังไม่ได้เชื่อมต่อ ข้อความยังไม่ถูกส่ง ติดต่อเราทางเพจ Facebook: LLULIX LABS ได้เลย');return}
+btn.disabled=true;btn.textContent='กำลังส่ง…';
+try{
+await fetch(CONFIG.formEndpoint,{method:'POST',mode:'no-cors',body:JSON.stringify(data)});
+f.reset();
+say('ได้รับโจทย์ของคุณแล้ว ขอบคุณครับ เราจะติดต่อกลับตามช่องทางที่ให้ไว้');
+}catch(err){
+say('ส่งไม่สำเร็จ ลองใหม่อีกครั้ง หรือทักเพจ Facebook: LLULIX LABS ได้เลย');
+}finally{btn.disabled=false;btn.textContent='ส่งโจทย์ให้เรา'}
 });
 }
 </script>
