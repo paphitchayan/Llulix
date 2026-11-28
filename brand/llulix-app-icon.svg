@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 21 21" role="img" aria-label="Llulix Labs monogram">
+  <rect width="21" height="21" rx="4.5" fill="#E6F3F1"/>
+  <g transform="translate(4 4)">
+    <path fill="#10221F" d="M0 0H3V6H8.5V10H13V13H5.5V9H0Z"/>
+    <path fill="#10221F" d="M4.5 1.5H13V8.5H10V4.5H4.5Z"/>
+    <rect x="8.5" y="4.5" width="1.5" height="1.5" fill="#FF0054"/>
+  </g>
+</svg>
